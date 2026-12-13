@@ -28,7 +28,9 @@ export async function checkBlockValidation(page, verbose = false) {
       });
       const validateBlock = window.wp.blocks.validateBlock;
       const migratedIssues = block => {
-        if (!validateBlock || block.isValid !== true || block.name === 'core/missing') return null;
+        // core/html holds raw markup by design; re-running its save() on parsed
+        // block-level HTML (divs, lists, svg) always reports a false mismatch.
+        if (!validateBlock || block.isValid !== true || block.name === 'core/missing' || block.name === 'core/html') return null;
         const [isValid, issues] = validateBlock(block);
         return isValid ? null : issues;
       };
