@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.2.3] - 2026-12-13
+
+### Fixed
+- **`core/html` blocks no longer fail as "migrated by a deprecation"** (#30, part of #28). On WordPress 7.1 the block's `content` attribute has no `source`, so re-running `validateBlock()` compared an empty save with the original markup and every `wp:html` block failed, including JSON-LD scripts and inline SVG icons. These blocks hold raw markup by design, so the migration check now skips them. Other blocks are still checked. The 7.1 `textAlign` and button `width` migrations from #28 are not changed here.
+
 ## [1.2.2] - 2026-10-25
 
 ### Fixed
